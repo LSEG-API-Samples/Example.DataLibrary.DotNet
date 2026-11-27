@@ -1,8 +1,5 @@
 ﻿using LSEG.Data.Content.News;
 using LSEG.Data.Core;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Configuration;
 using BetterConsoles.Tables.Models;
 using System.Drawing;
@@ -78,7 +75,7 @@ namespace _2._3._09_News_TopNewsHeadlines
             table.Config.wrapText = true;
             table.Config.textWrapLimit = 40;
 
-            IList<object> rowData = new List<object>();
+            var rowData = new List<object>();
             foreach (var headline in response.Data.Headlines)
             {
                 rowData.Clear();

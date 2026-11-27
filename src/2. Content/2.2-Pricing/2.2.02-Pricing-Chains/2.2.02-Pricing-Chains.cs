@@ -1,7 +1,6 @@
 ﻿using Configuration;
 using LSEG.Data.Content.Pricing;
 using LSEG.Data.Core;
-using System;
 
 namespace _2._2._02_Pricing_Chains
 {
@@ -24,7 +23,7 @@ namespace _2._2._02_Pricing_Chains
             try
             {
                 // Create a session into the platform...
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
                 // Open the session
                 session.Open();

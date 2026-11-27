@@ -3,11 +3,11 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
-    <RootNamespace>_5._1_Session</RootNamespace>
+    <RootNamespace>_4._1_._01_Configuration_Session</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="LSEG.Data" Version="2.2.3" />
+    <PackageReference Include="LSEG.Data" Version="2.2.4-preview.20" />
   </ItemGroup>
 
   <ItemGroup>

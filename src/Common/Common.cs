@@ -5,11 +5,8 @@ using Newtonsoft.Json.Linq;
 using LSEG.Data.Content.Data;
 using LSEG.Data.Content.SearchService;
 using LSEG.Data.Content.Symbology;
-using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
-using System.Linq;
 
 // **********************************************************************************************************************
 // Common
@@ -237,7 +234,7 @@ namespace Common_Examples
             {
                 var rows = dataTable.Select();
                 DisplayRows(dataTable.Columns, rows, maxCols, maxRows);
-                if (Prompt)
+                if (Prompt || rows.Length > 10)
                     Console.WriteLine($"Total rows in table: {(maxRows > 0 ? maxRows : rows.Length)}.  Total hit count: {rows.Length}");
             }
 
@@ -271,7 +268,7 @@ namespace Common_Examples
             var displayRows = maxRows <= 0 ? rowCount : maxRows;
 
             displayCols = maxCols <= 0 ? columns.Count : maxCols;
-            IList<object> rowData = new List<object>();
+            IList<object> rowData = [];
             foreach (DataRow dataRow in rows)
             {
                 foreach (object item in dataRow.ItemArray)

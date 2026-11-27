@@ -18,12 +18,7 @@ namespace _1._4_DesktopDirectSession
 		static void Main(string[] _)
 		{
 			// Programmatically override the default log level defined for the LSEG Data Library.
-			Log.Level = NLog.LogLevel.Trace;
-			Log.Output = (loginfo, parms) =>
-			{
-				if (loginfo.FormattedMessage == "Set default HMDS streaming endpoint")
-					Console.WriteLine($"Application: {loginfo.Level} - {loginfo.FormattedMessage}");
-			};
+			Log.Level = NLog.LogLevel.Debug;
 
 			try
 			{

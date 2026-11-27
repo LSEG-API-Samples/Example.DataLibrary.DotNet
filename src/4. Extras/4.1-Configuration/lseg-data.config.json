@@ -68,8 +68,9 @@
             "default": "workspace",
 
             "workspace": {
-                // Default app key will be used.  Otherwise, uncommend and use your application key.
-                //"app-key": "<Application Key>",
+                "handshake": {
+                    "library-name":  "MetaStock Library"   // Or whatever name that properly identifies the application
+                }
             }
         }
     }

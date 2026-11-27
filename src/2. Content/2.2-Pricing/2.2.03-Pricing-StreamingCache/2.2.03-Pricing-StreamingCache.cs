@@ -1,8 +1,6 @@
 ﻿using LSEG.Data.Content.Pricing;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Stream;
-using System;
-using System.Threading;
 using Configuration;
 
 namespace _2._2._03_Pricing_StreamingCache
@@ -34,6 +32,7 @@ namespace _2._2._03_Pricing_StreamingCache
                                                                              .GetStream()
                                                               .OnStatus((item, status, s) => Console.WriteLine(status))
                                                               .OnError((item, err, s) => Console.WriteLine(err));
+
                 if (stream.Open() == Stream.State.Opened)
                 {
                     // Retrieve a snapshot of the whole cache.  The interface also supports the ability to pull out specific items and fields.
@@ -46,9 +45,9 @@ namespace _2._2._03_Pricing_StreamingCache
                     // Print out values directly within the live cache
                     Console.WriteLine($"\nDirect cache access => cache[CAD=][ASK] = {stream["CAD="]["ASK"]}");
 
-                    // Pull out a reference to a live item...
-                    Console.WriteLine("\nShow change in a live cache item.");
-                    var item = stream["GBP="];
+					// Pull out a reference to a live item...
+					var item = stream["GBP="];
+					Console.WriteLine($"\nShow change in a live cache for item: {item.ItemName}");
 
                     // Display the change in values from the live cached item...
                     int iterations = 5;

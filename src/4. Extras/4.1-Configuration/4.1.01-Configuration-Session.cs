@@ -1,8 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
-using System;
 using System.IO;
-using System.Threading;
 using LSEG.Data;
 
 namespace _4._1_._01_Configuration_Session

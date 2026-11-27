@@ -1,8 +1,7 @@
-﻿using LSEG.Data.Content.News;
-using LSEG.Data.Core;
-using System;
+﻿using System.Text;
 using Configuration;
-using System.Text;
+using LSEG.Data.Content.News;
+using LSEG.Data.Core;
 
 namespace _2._3._04_News_OnlineReports
 {
@@ -10,9 +9,8 @@ namespace _2._3._04_News_OnlineReports
     // 2.3.04-News-OnlineReports
     // The following example presents the hierarchy of online reports.
     //
-    // Note: The service is only available within RDP. Refer to the .Solutions folder Configuration.Credentials file to
-    //       specify the required RDP credentials. Alternatively, users to specify credentials within their own
-    //       configuration file.
+    // Note: Refer to the .Solutions folder Configuration.Credentials file to specify the required RDP credentials.
+    //       Alternatively, users to specify credentials within their own configuration file.
     // **********************************************************************************************************************
     class Program
     {
@@ -21,13 +19,13 @@ namespace _2._3._04_News_OnlineReports
             // Set console encoding to UTF-8
             Console.OutputEncoding = Encoding.UTF8;
 
-            try
+			try
             {
-                // Create a session into the platform...
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+				// Create a session into the platform...
+				using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
-                // Open the session
-                session.Open();
+				// Open the session
+				session.Open();
 
                 Console.WriteLine("Online Report\t\tReport IDs");
                 Console.WriteLine("=============\t\t================================================================");
@@ -58,6 +56,10 @@ namespace _2._3._04_News_OnlineReports
                             Console.WriteLine($"{story.UpdateDate}: {story.HeadlineTitle}");
                             Console.WriteLine($"content Type: {story.ContentType}\n{story.NewsStory}");
                         }
+                    }
+                    else 
+                    {
+                        Console.WriteLine($"Failed to retrieve US Science reports: {reportStory.HttpStatus}");
                     }
                 }
                 else

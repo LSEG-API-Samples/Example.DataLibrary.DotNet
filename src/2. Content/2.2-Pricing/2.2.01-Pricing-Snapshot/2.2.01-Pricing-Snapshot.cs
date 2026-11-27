@@ -1,6 +1,5 @@
 ﻿using LSEG.Data.Content.Pricing;
 using LSEG.Data.Core;
-using System;
 using Configuration;
 
 namespace _2._2._01_Pricing_Snapshot
@@ -25,7 +24,7 @@ namespace _2._2._01_Pricing_Snapshot
             try
             {
                 // Create a session into the platform...
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
                 // Open the session
                 session.Open();

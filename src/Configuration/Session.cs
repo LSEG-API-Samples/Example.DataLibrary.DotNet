@@ -1,5 +1,5 @@
-﻿using LSEG.Data.Core;
-using System;
+﻿using LSEG.Data.Authentication.IdentityProviders;
+using LSEG.Data.Core;
 
 namespace Configuration
 {
@@ -14,11 +14,12 @@ namespace Configuration
         // ***********************************************************************************************
         public enum SessionTypeEnum
         {
-            DESKTOP,                // DesktopSession           - LSEG Workspace - desktop application
-            RDPv1,                  // PlatformSession          - Refinitiv Data Platform using v1 authentication
-            RDPv2,                  // PlatformSession          - Refinitiv Data Platform using v2 authentication
-            DEPLOYED,               // PlatformSession          - Deployed ADS streaming services only
-            CONFIG                  // Session                  - Configuration-based session
+            DESKTOP,       // DesktopSession: LSEG Workspace - desktop application
+			DESKTOPDIRECT, // DesktopDirectSession: LSEG Workspace HERE utilizing Microsoft Entra authentication
+			RDPv1,         // PlatformSession: Refinitiv Data Platform using v1 authentication
+            RDPv2,         // PlatformSession: Refinitiv Data Platform using v2 authentication
+            DEPLOYED,      // PlatformSession: Deployed ADS streaming services only
+            CONFIG         // Session: Configuration-based session
         };
 
         // Change the type of Session to switch the access channel
@@ -26,12 +27,15 @@ namespace Configuration
 
 
 
-        // ** CHANGES BELOW ARE NOT REQUIRED UNLESS YOUR ACCESS REQUIRES ADDITIONAL PARAMETERS **
+		// ** CHANGES BELOW ARE NOT REQUIRED UNLESS YOUR ACCESS REQUIRES ADDITIONAL PARAMETERS **
 
-        // GetSession
-        // Based on the above Session Type, retrieve the Session used to define how you want to access the platform.
-        //
-        public static ISession GetSession(SessionTypeEnum? session = default, string sessionName = default)
+		// MSAL client used by DesktopDirect sessions to get the Microsoft Entra token
+		private static readonly MsalClient _msalClient = new();
+
+		// GetSession
+		// Based on the above Session Type, retrieve the Session used to define how you want to access the platform.
+		//
+		public static ISession GetSession(SessionTypeEnum? session = default, string sessionName = default)
         {
             session ??= SessionType;
             return session switch
@@ -54,7 +58,14 @@ namespace Configuration
                                                                                         Console.WriteLine($"{DateTime.Now}: State: {state}. {msg}"))
                                                                       .OnEvent((eventCode, msg, s) => 
                                                                                         Console.WriteLine($"{DateTime.Now}: Event: {eventCode}. {msg}")),
-                SessionTypeEnum.DEPLOYED => PlatformSession.Definition().Host(Credentials.ADSHost)
+				SessionTypeEnum.DESKTOPDIRECT => DesktopDirectSession.Definition()
+																 .WithAuthenticationProvider(new EntraAuthenticationProvider(() => _msalClient.GetIDPToken(Credentials.EntraClientID)))
+																 .GetSession().OnState((state, msg, s) =>
+																					Console.WriteLine($"{DateTime.Now}: State: {state}. {msg}"))
+																			  .OnEvent((eventCode, msg, s) =>
+																					Console.WriteLine($"{DateTime.Now}: Event: {eventCode}. {msg}")),
+
+				SessionTypeEnum.DEPLOYED => PlatformSession.Definition().Host(Credentials.ADSHost)
                                                                         .DacsUserName(Credentials.ADSDacsUser)
                                                                         .DacsPosition(Credentials.ADSDacsPosition)
                                                                         .DacsApplicationID(Credentials.ADSDacsApplicationID)

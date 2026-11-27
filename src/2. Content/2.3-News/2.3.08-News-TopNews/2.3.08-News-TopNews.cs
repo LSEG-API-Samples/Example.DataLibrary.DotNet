@@ -1,8 +1,5 @@
 ﻿using LSEG.Data.Content.News;
 using LSEG.Data.Core;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using BetterConsoles.Tables.Builders;
 using BetterConsoles.Tables.Models;
 using System.Drawing;
@@ -39,7 +36,7 @@ namespace _2._3._08_News_TopNews
                     if (top.IsSuccess)
                         DisplayNews(top);
                     else
-                        Console.WriteLine($"Failed to execute request: {top.HttpHeaders}");
+                        Console.WriteLine($"Failed to execute request: {top.HttpStatus}");
                 }
             }
             catch (Exception e)
@@ -54,7 +51,7 @@ namespace _2._3._08_News_TopNews
         private static void DisplayNews(ITopNewsResponse response)
         {
             var headerFormat = new CellFormat() { ForegroundColor = Color.LightSeaGreen };
-            IList<string> columns = new List<string>() { "Name", "Top News ID", "Revision ID", "Revision Date" };
+            IList<string> columns = ["Name", "Top News ID", "Revision ID", "Revision Date"];
 
             foreach (var category in response.Data.Categories)
             {
@@ -70,7 +67,7 @@ namespace _2._3._08_News_TopNews
                 table.Config.wrapText = true;
                 table.Config.textWrapLimit = 40;
 
-                IList<object> rowData = new List<object>();
+                var rowData = new List<object>();
                 foreach (var page in category.Value)
                 {
                     rowData.Clear();

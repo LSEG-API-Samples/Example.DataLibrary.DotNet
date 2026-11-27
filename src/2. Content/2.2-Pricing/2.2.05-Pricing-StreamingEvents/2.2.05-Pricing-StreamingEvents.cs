@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Content.Pricing;
 using LSEG.Data.Core;
-using System;
 using Configuration;
 
 namespace _2._2._05_Pricing_StreamingEvents
@@ -29,7 +28,7 @@ namespace _2._2._05_Pricing_StreamingEvents
                 session.Open();
 
                 // Create a streaming price interface for a list of instruments and specify lambda expressions to capture real-time updates
-                using var stream = Pricing.Definition("EUR=", "CAD=", "USD=").Fields("DSPLY_NAME", "BID", "ASK")
+                using var stream = Pricing.Definition("EUR=", "JUNK", "USD=").Fields("DSPLY_NAME", "BID", "ASK")
                                                                              .GetStream().OnRefresh((item, refresh, s) => DisplayRefresh(item, refresh))
                                                                                          .OnUpdate((item, update, s) => DisplayUpdate(item, update))
                                                                                          .OnStatus((item, status, s) => Console.WriteLine(status))

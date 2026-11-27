@@ -1,6 +1,5 @@
 ﻿using LSEG.Data.Content.Pricing;
 using LSEG.Data.Core;
-using System;
 using Configuration;
 
 namespace _2._2._07_Pricing_StreamingSnapshot

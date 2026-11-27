@@ -3,10 +3,12 @@
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="LSEG.Data" Version="2.2.3" />
+    <PackageReference Include="LSEG.Data" Version="2.2.4-preview.20" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.90.1" />
   </ItemGroup>
 
 </Project>

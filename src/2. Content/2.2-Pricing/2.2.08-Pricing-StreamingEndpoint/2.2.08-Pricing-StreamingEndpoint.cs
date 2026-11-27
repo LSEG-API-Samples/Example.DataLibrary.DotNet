@@ -1,5 +1,4 @@
-﻿using System;
-using Configuration;
+﻿using Configuration;
 using LSEG.Data;
 using LSEG.Data.Content.Pricing;
 using Newtonsoft.Json.Linq;
@@ -15,8 +14,8 @@ namespace _2._2._08_Pricing_StreamingEndpoint
     // through configuration, overrides the streaming region to control the endpoint driving the streaming data.
     //
     // Note: The service is only available within RDP. Refer to the .Solutions folder Configuration.Credentials file to
-    //       specify the required RDP credentials. Alternatively, users to specify credentials within their own
-    //       configuration file.
+    //       specify the required RDP credentials. Alternatively, users can specify credentials within their own
+    //       configuration file and choose the CONFIG session.
     // **********************************************************************************************************************
     internal class Program
     {
@@ -41,7 +40,7 @@ namespace _2._2._08_Pricing_StreamingEndpoint
                 }
 
                 // This example requires a platform session to demonstrate how to override the default region
-                var session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+                var session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
                 // Open the session
                 session.Open();

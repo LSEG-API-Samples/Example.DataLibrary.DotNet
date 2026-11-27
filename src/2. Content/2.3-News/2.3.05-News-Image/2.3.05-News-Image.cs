@@ -1,9 +1,7 @@
 ﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Content.News;
 using LSEG.Data.Core;
-using System;
 using Configuration;
-using System.Text;
 
 namespace _2._3._05_News_Image
 {

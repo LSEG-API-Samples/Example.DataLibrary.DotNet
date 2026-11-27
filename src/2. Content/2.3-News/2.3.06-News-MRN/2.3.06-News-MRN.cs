@@ -1,6 +1,5 @@
 ﻿using LSEG.Data.Content.News;
 using LSEG.Data.Core;
-using System;
 using Configuration;
 using System.Text;
 

@@ -1,9 +1,7 @@
-﻿using LSEG.Data.Content.News;
-using LSEG.Data.Core;
-using System;
-using System.Linq;
+﻿using System.Text;
 using Configuration;
-using System.Text;
+using LSEG.Data.Content.News;
+using LSEG.Data.Core;
 
 namespace _2._3._01_News_HeadlinesByCount
 {
@@ -26,34 +24,39 @@ namespace _2._3._01_News_HeadlinesByCount
 
             try
             {
-                // Create a session into the platform...
-                using ISession session = Sessions.GetSession();
+				// Create a session into the platform...
+				using ISession session = Sessions.GetSession();
 
                 // Open the session
                 if (session.Open() == Session.State.Opened)
                 {
 
                     // Default Count: Retrieve the most recent 100 headlines
-                    DisplayHeadlines(Headlines.Definition().GetData());
+                    DisplayHeadlines("Default Count: Retrieve the most recent 100 headlines", 
+                                     Headlines.Definition().GetData());
 
                     // Default Count: Retrieve most recent 100 headlines for Apple
-                    DisplayHeadlines(Headlines.Definition().Query("R:AAPL.O").GetData());
+                    DisplayHeadlines("Default Count: Retrieve most recent 100 headlines for Apple", 
+                                     Headlines.Definition().Query("R:AAPL.O").GetData());
 
                     // Specify Count: Retrieve most recent N headlines for Apple
-                    DisplayHeadlines(Headlines.Definition().Query("R:AAPL.O")
+                    DisplayHeadlines("Specify Count: Retrieve most recent 15 headlines for Apple", 
+                                     Headlines.Definition().Query("R:AAPL.O")
                                                            .Count(15)
                                                            .GetData());
 
                     // Specify Count: Retrieve large batch for the most recent N headlines for Apple
-                    DisplayHeadlines(Headlines.Definition().Query("R:AAPL.O")
+                    DisplayHeadlines("Specify Count: Retrieve large batch for the most recent 350 headlines for Apple", 
+                                     Headlines.Definition().Query("R:AAPL.O")
                                                            .Count(350)
                                                            .GetData());
 
-                    // Same as last one except provide a callback to report each page of headlines returned
-                    DisplayHeadlines(Headlines.Definition().Query("R:AAPL.O")
-                                                           .Count(350)
-                                                           .GetData((response, def, h) => DisplayHeadlines(response)));
-                }
+					// Same as last one except provide a callback to report each page of headlines returned
+					Console.WriteLine("\nSpecify Count: Retrieve batches in callbacks for the most recent 350 headlines for Apple");
+                    Headlines.Definition().Query("R:AAPL.O")
+									      .Count(350)
+										  .GetData((response, def, h) => DisplayHeadlines("Retrieved batch in callback...", response));
+				}
             }
             catch (Exception e)
             {
@@ -64,16 +67,16 @@ namespace _2._3._01_News_HeadlinesByCount
             }
         }
 
-        static void DisplayHeadlines(IHeadlinesResponse headlines)
+        static void DisplayHeadlines(string request, IHeadlinesResponse headlines)
         {
             if (headlines.IsSuccess)
             {
-                Console.WriteLine($"\nRetrieved a total of {headlines.Data.Headlines.Count} headlines.  Small sample:");
+                Console.WriteLine($"\n{request}\nRetrieved a total of {headlines.Data.Headlines.Count} headlines.  Small sample:");
                 foreach (var headline in headlines.Data.Headlines.Take(5))
                     Console.WriteLine($"\t{headline.UpdateDate}\t{headline.HeadlineTitle}");
             }
             else
                 Console.WriteLine($"Issue retrieving headlines: {headlines.HttpStatus}");
         }
-    }
+	}
 }

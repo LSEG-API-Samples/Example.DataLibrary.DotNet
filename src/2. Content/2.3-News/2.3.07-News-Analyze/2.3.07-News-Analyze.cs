@@ -3,8 +3,6 @@ using LSEG.Data.Content.News;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Queue;
 using Newtonsoft.Json.Linq;
-using System;
-using System.Collections.Generic;
 using System.Text;
 
 namespace _2._3._07_News_Analyze
@@ -28,7 +26,7 @@ namespace _2._3._07_News_Analyze
     {
         static void Main(string[] _)
         {
-            const string newsHeadlinesEndpoint = "https://api.refinitiv.com/message-services/v1/news-headlines/subscriptions";
+            const string newsHeadlinesEndpoint = "/message-services/v1/news-headlines/subscriptions";
 
             // Set console encoding to UTF-8
             Console.OutputEncoding = Encoding.UTF8;
@@ -36,7 +34,7 @@ namespace _2._3._07_News_Analyze
             try
             {
                 // Create the platform session.
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
                 // Open the session
                 session.Open();

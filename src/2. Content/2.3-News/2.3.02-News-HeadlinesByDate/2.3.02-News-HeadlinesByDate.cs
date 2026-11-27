@@ -1,8 +1,6 @@
 ﻿using Configuration;
 using LSEG.Data.Content.News;
 using LSEG.Data.Core;
-using System;
-using System.Linq;
 using System.Text;
 
 namespace _2._3._02_News_HeadlinesByDate

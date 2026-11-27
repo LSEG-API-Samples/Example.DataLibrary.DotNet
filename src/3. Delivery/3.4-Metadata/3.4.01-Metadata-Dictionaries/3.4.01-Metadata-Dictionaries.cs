@@ -27,9 +27,7 @@ try
         //    consolidated fields (CF_<fields>), global metadata) in one call.
         // ---------------------------------------------------------------------------
         PrintResult("MetadataCache.Load()", MetadataCache.Load());
-
         MetadataCache.Clear();
-		Console.ReadLine();
 
 		// ---------------------------------------------------------------------------
 		// 2. Load individual singleton types on demand to observe what is cached per
