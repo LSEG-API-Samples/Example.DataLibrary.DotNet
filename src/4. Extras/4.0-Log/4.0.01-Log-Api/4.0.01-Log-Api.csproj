@@ -3,12 +3,8 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
-    <RootNamespace>_3._0._01_Core_LogAPI</RootNamespace>
+    <RootNamespace>_4._0._01_LogAPI</RootNamespace>
   </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="LSEG.Data" Version="2.2.3" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Configuration\Configuration.csproj" />

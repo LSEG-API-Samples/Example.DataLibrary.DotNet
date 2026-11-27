@@ -1,6 +1,5 @@
 ﻿using LSEG.Data;
 using LSEG.Data.Core;
-using System;
 
 namespace _4._0._01_LogAPI
 {
