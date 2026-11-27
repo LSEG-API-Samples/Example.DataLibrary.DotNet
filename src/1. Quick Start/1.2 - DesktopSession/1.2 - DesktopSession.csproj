@@ -4,11 +4,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <RootNamespace>_1._2___DesktopSession</RootNamespace>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="LSEG.Data" Version="2.2.3" />
-  </ItemGroup>	
+  </PropertyGroup>	
 
   <ItemGroup>
 	<ProjectReference Include="..\..\Configuration\Configuration.csproj" />

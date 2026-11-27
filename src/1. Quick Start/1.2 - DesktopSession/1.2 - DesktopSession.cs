@@ -1,6 +1,5 @@
 ﻿using LSEG.Data;
 using LSEG.Data.Core;
-using System;
 
 namespace _1._2___DesktopSession
 {

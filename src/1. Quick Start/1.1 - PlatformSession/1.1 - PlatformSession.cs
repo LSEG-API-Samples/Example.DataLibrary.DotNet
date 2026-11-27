@@ -1,7 +1,6 @@
 ﻿using Configuration;
 using LSEG.Data;
 using LSEG.Data.Core;
-using System;
 
 namespace _1._1___PlatformSession
 {
