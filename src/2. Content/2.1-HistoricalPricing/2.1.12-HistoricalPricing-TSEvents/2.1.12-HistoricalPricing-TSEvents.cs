@@ -1,7 +1,7 @@
-﻿using Common_Examples;
-using Configuration;
+﻿using Configuration;
 using LSEG.Data.Content.HistoricalPricing;
 using LSEG.Data.Core;
+using Common_Examples;
 
 // **********************************************************************************************************************
 // 2.1.12-HistoricalPricing-TSEvents
@@ -16,17 +16,17 @@ try
 {
     Common.Prompt = false;
 
-    // Create the platform session.
-    using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.DESKTOP);
+    // Create a Desktop session - choose either Workspace HERE (default) or Workspace Classic
+    using ISession session = Sessions.GetSession(PromptForDesktopSession());
 
     // Open the session
     session.Open();
 
     // Create a Historical Pricing stream retrieve pricing events
-    var stream = Events.Definition("VOD.L").Fields("RTL", "EVENT_TYPE", "TRDPRC_1", "TRDVOL_1", "QUALIFIERS")
-                                           .Sessions(HistoricalPricing.Sessions.normal)
-                                           .Count(5)
-                                           .GetStream();
+    var stream = Events.Definition("/VOD.L").Fields("RTL", "EVENT_TYPE", "TRDPRC_1", "TRDVOL_1", "QUALIFIERS")
+                                            .Sessions(HistoricalPricing.Sessions.normal)
+                                            .Count(5)
+                                            .GetStream();
 
     // Specify the TSI lambda expressions to capture 'Insert' and 'Update' events
     stream.OnInsert((data, stream) => Common.DisplayTable($"INSERT: {DateTime.Now}", data.Table))
@@ -43,4 +43,15 @@ catch (Exception e)
     Console.WriteLine($"Exception: {e.GetType().Name} {e.Message}");
     if (e.InnerException is not null) Console.WriteLine(e.InnerException);
     Console.WriteLine("***************");
+}
+
+static Sessions.SessionTypeEnum PromptForDesktopSession()
+{
+    Console.WriteLine("Select the Desktop session type:");
+    Console.WriteLine("  1. LSEG Workspace HERE (default)");
+    Console.WriteLine("  2. LSEG Workspace Classic");
+    Console.Write("Choice [1]: ");
+
+    return Console.ReadLine()?.Trim() == "2" ? Sessions.SessionTypeEnum.DESKTOP
+                                             : Sessions.SessionTypeEnum.DESKTOPDIRECT;
 }

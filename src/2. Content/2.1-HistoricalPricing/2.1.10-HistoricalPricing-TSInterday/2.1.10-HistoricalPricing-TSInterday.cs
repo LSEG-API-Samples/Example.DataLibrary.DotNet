@@ -1,7 +1,7 @@
-﻿using Common_Examples;
-using Configuration;
+﻿using Configuration;
 using LSEG.Data.Content.HistoricalPricing;
 using LSEG.Data.Core;
+using Common_Examples;
 
 // **********************************************************************************************************************
 // 2.1.10-HistoricalPricing-TSInterday
@@ -16,27 +16,45 @@ try
 {
     Common.Prompt = false;
 
-    // Create the desktop session.
-    using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.DESKTOP);
+    // Create a Desktop session - choose either Workspace HERE (default) or Workspace Classic
+    using ISession session = Sessions.GetSession(PromptForDesktopSession());
 
     // Open the session
     session.Open();
 
     // Create a Historical Pricing stream - specifying the desired 'interday' interval
-    var stream = Summaries.Definition("VOD.L").Fields("BID", "ASK", "HIGH_1", "LOW_1", "OPEN_PRC", "TRDPRC_1", "ACVOL_UNS")
+    var stream = Summaries.Definition("/VOD.L").Fields("BID", "ASK", "HIGH_1", "LOW_1", "OPEN_PRC", "TRDPRC_1", "ACVOL_UNS")
                                               .Interval(Summaries.Interval.P1D)
                                               .Sessions(HistoricalPricing.Sessions.normal)
                                               .Count(5)
                                               .GetStream();
 
-    // Specify the TSI lambda expressions to capture 'Insert' and 'Update' events
-    stream.OnInsert((data, stream) => Common.DisplayTable($"INSERT: {DateTime.Now}", data.Table))
+	// Specify the TSI lambda expressions to capture 'Insert' and 'Update' events
+	stream.OnInsert((data, stream) => Common.DisplayTable($"INSERT: {DateTime.Now}", data.Table))
           .OnUpdate((data, stream) => Common.DisplayTable($"UPDATE: {DateTime.Now}", data.Table))
           .OnStatus((status, stream) => Console.WriteLine($"Status: {status}"))
           .OnError((error, stream) => Console.WriteLine($"Error: {error}"))
           .Open();
 
     Console.ReadLine();
+
+	stream.Close();  // Close the stream to reset it before opening again with streaming enabled
+
+	// Same request, except, no updates, just the latest bars with the current prices by specifying a snapshot
+	stream = Summaries.Definition("/VOD.L").Fields("BID", "ASK", "HIGH_1", "LOW_1", "OPEN_PRC", "TRDPRC_1", "ACVOL_UNS")
+											  .Interval(Summaries.Interval.P1D)
+											  .Sessions(HistoricalPricing.Sessions.normal)
+											  .Count(5)
+											  .GetStream().Streaming(false)
+                                                          .BlendRealtimeInSnapshot(true);
+
+	// Specify the TSI lambda expressions to capture 'Insert' events - No updates
+	stream.OnInsert((data, stream) => Common.DisplayTable($"INSERT: {DateTime.Now}", data.Table))
+		  .OnStatus((status, stream) => Console.WriteLine($"Status: {status}"))
+		  .OnError((error, stream) => Console.WriteLine($"Error: {error}"))
+		  .Open();
+
+	Console.ReadLine();
 }
 catch (Exception e)
 {
@@ -44,4 +62,15 @@ catch (Exception e)
     Console.WriteLine($"Exception: {e.GetType().Name} {e.Message}");
     if (e.InnerException is not null) Console.WriteLine(e.InnerException);
     Console.WriteLine("***************");
+}
+
+static Sessions.SessionTypeEnum PromptForDesktopSession()
+{
+    Console.WriteLine("Select the Desktop session type:");
+    Console.WriteLine("  1. LSEG Workspace HERE (default)");
+    Console.WriteLine("  2. LSEG Workspace Classic");
+    Console.Write("Choice [1]: ");
+
+    return Console.ReadLine()?.Trim() == "2" ? Sessions.SessionTypeEnum.DESKTOP
+                                             : Sessions.SessionTypeEnum.DESKTOPDIRECT;
 }

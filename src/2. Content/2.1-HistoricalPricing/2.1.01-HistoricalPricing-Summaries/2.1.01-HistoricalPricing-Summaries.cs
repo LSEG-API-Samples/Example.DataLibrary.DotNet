@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using LSEG.Data.Content.HistoricalPricing;
+﻿using LSEG.Data.Content.HistoricalPricing;
 using LSEG.Data.Core;
-using System;
 using Configuration;
+using Common_Examples;
 
 namespace _2._1._01_HistoricalPricing_Summaries
 {
@@ -27,13 +26,13 @@ namespace _2._1._01_HistoricalPricing_Summaries
                 // Open the session
                 session.Open();
 
-                // Retrieve Intraday Summaries with PT1M (5-minute interval).  Specify to capture only 2 rows.
-                var response = Summaries.Definition("VOD.L").Interval(Summaries.Interval.PT5M)
+				// Retrieve Intraday Summaries with PT1M (5-minute interval).  Specify to capture only 2 rows.
+				var response = Summaries.Definition("VOD.L").Interval(Summaries.Interval.PT5M)
                                                             .Fields("DATE_TIME", "OPEN_BID", "OPEN_ASK", "BID", "ASK",
                                                                     "BID_LOW_1", "ASK_LOW_1", "BID_HIGH_1", "ASK_HIGH_1")
                                                             .Count(2)
                                                             .GetData();
-                Common.DisplayTable("Historical Intraday Summaries", response);
+				Common.DisplayTable("Historical Intraday Summaries", response);
 
                 // Retrieve Interday Summaries with P1D (1-day interval).  
                 response = Summaries.Definition("VOD.L").Interval(Summaries.Interval.P1D)

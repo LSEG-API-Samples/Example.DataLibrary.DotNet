@@ -3,12 +3,8 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
-    <RootNamespace>_2._8._02_DataGrid_Historical</RootNamespace>
+    <RootNamespace>_2._8._02_FundamentalAndReference_Screener</RootNamespace>
   </PropertyGroup>
-
-  <ItemGroup>
-    <PackageReference Include="LSEG.Data.Content" Version="2.2.3" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Common\Common.csproj" />

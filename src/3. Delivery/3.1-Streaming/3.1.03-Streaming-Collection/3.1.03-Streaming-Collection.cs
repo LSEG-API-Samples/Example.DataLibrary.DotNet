@@ -1,11 +1,8 @@
 ﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Stream;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
-namespace _3._1._3_Streaming_Collection
+namespace _3._1._03_Streaming_Collection
 {
     // **********************************************************************************************************************
     // 3.1.03-Streaming-Collection
@@ -33,7 +30,7 @@ namespace _3._1._3_Streaming_Collection
                     // The following code segment demonstrates the usage of the library and .NET's asynchronous capabilities to send a collection of
                     // requests and monitor the whole collection for completion.
                     // *******************************************************************************************************************************
-                    List<Task<Stream.State>> tasks = new();
+                    List<Task<Stream.State>> tasks = [];
 
                     // First, prepare our item stream definition, defining the fields of interest and where to capture events...
                     var itemDef = OMMStream.Definition().Fields("DSPLY_NAME", "BID", "ASK");

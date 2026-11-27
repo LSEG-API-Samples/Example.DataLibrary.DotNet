@@ -2,8 +2,6 @@
 using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Queue;
-using System;
-using System.Threading.Tasks;
 
 namespace _3._3._02_Queue_NewsStories
 {
@@ -26,7 +24,7 @@ namespace _3._3._02_Queue_NewsStories
 
             try
             {
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
                 // Open the session
                 session.Open();

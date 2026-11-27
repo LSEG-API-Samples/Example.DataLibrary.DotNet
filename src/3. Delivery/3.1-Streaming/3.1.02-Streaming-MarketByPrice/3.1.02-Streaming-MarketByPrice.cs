@@ -2,9 +2,8 @@
 using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Stream;
-using System;
 
-namespace _3._1._02_MarketByPrice
+namespace _3._1._02_Streaming_MarketByPrice
 {
     // **********************************************************************************************************************
     // 3.1.02-Streaming-MarketByPrice

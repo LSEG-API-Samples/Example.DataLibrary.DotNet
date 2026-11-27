@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using LSEG.Data.Content.HistoricalPricing;
+﻿using LSEG.Data.Content.HistoricalPricing;
 using LSEG.Data.Core;
-using System;
 using Configuration;
+using Common_Examples;
 
 namespace _2._1._02_HistoricalPricing_Events
 {

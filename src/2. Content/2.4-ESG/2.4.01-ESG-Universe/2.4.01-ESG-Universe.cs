@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using LSEG.Data.Content.ESG;
+﻿using LSEG.Data.Content.ESG;
 using LSEG.Data.Core;
-using System;
 using Configuration;
+using Common_Examples;
 
 namespace _2._4._01_ESG_Universe
 {
@@ -21,7 +20,7 @@ namespace _2._4._01_ESG_Universe
             try
             {
                 // Create a session into the platform...
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
                 // Open the session
                 if (session.Open() == Session.State.Opened)

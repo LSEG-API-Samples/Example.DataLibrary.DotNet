@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using Configuration;
+﻿using Configuration;
 using LSEG.Data.Content.SearchService;
 using LSEG.Data.Core;
-using System;
+using Common_Examples;
 
 namespace _2._6._06_SearchLight_MetaData
 {

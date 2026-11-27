@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Request;
-using System;
 
 namespace _3._2._05_Endpoint_IPAOption
 {
@@ -27,30 +26,33 @@ namespace _3._2._05_Endpoint_IPAOption
                 // Open the session
                 session.Open();
 
-                // IPA - Financial Contracts (Option)
+                // IPA - Financial Contracts (Fixed-rate bond - US 10-Year Treasury Bond)
                 var response = EndpointRequest.Definition(intradayEndpoint).Method(EndpointRequest.Method.POST)
                                                                            .BodyParameters(new JObject()
                                                                            {
-                                                                               ["fields"] = new JArray("ErrorMessage",
-                                                                                                       "UnderlyingRIC",
-                                                                                                       "UnderlyingPrice",
-                                                                                                       "DeltaPercent",
-                                                                                                       "GammaPercent",
-                                                                                                       "RhoPercent",
-                                                                                                       "ThetaPercent",
-                                                                                                       "VegaPercent"),
-                                                                               ["universe"] = new JArray(new JObject()
+                                                                               ["fields"] = new JArray("InstrumentCode",
+                                                                                                       "BondType",
+                                                                                                       "IssueDate",
+                                                                                                       "EndDate",
+                                                                                                       "CouponRatePercent",
+                                                                                                       "Accrued",
+                                                                                                       "CleanPrice",
+                                                                                                       "DirtyPrice",
+                                                                                                       "YieldPercent",
+                                                                                                       "RedemptionDate",
+                                                                                                       "ModifiedDuration",
+                                                                                                       "Duration",
+                                                                                                       "DV01Bp",
+                                                                                                       "AverageLife",
+                                                                                                       "Convexity"),
+																			   ["universe"] = new JArray(new JObject()
                                                                                {
-                                                                                   ["instrumentType"] = "Option",
+                                                                                   ["instrumentType"] = "Bond",
                                                                                    ["instrumentDefinition"] = new JObject()
                                                                                    {
-                                                                                       ["instrumentCode"] = "AAPLF182624000.U",
-                                                                                       ["underlyingType"] = "Eti"
-                                                                                   },
-                                                                                   ["pricingParameters"] = new JObject()
-                                                                                   {
-                                                                                       ["underlyingTimeStamp"] = "Close"
-                                                                                   }
+                                                                                       ["InstrumentTag"] = "TreasuryBond_10Y",
+																					   ["instrumentCode"] = "US10YT=RR"
+																				   }
                                                                                })
                                                                            }).GetData();
                 if (response.IsSuccess)

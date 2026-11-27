@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using Configuration;
+﻿using Configuration;
 using LSEG.Data.Content.Data;
 using LSEG.Data.Core;
-using System;
+using Common_Examples;
 
 namespace _2._8._02_FundamentalAndReference_Screener
 {

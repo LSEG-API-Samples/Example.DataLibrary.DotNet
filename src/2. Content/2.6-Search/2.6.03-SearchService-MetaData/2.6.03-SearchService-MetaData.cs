@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using Configuration;
+﻿using Configuration;
 using LSEG.Data.Content.SearchService;
 using LSEG.Data.Core;
-using System;
+using Common_Examples;
 
 namespace _2._6._03_Search_MetaData
 {
@@ -20,8 +19,8 @@ namespace _2._6._03_Search_MetaData
         {
             try
             {
-                // Note: The full Search service is only available on the desktop.
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.DESKTOP);
+                // Note: The full Search service is only available on the desktop - choose either Workspace HERE (default) or Workspace Classic
+                using ISession session = Sessions.GetSession(PromptForDesktopSession());
 
                 if (session.Open() == Session.State.Opened)
                 {
@@ -56,6 +55,17 @@ namespace _2._6._03_Search_MetaData
                 if (e.InnerException is not null) Console.WriteLine(e.InnerException);
                 Console.WriteLine("***************");
             }
+        }
+
+        private static Sessions.SessionTypeEnum PromptForDesktopSession()
+        {
+            Console.WriteLine("Select the Desktop session type:");
+            Console.WriteLine("  1. LSEG Workspace HERE (default)");
+            Console.WriteLine("  2. LSEG Workspace Classic");
+            Console.Write("Choice [1]: ");
+
+            return Console.ReadLine()?.Trim() == "2" ? Sessions.SessionTypeEnum.DESKTOP
+                                                     : Sessions.SessionTypeEnum.DESKTOPDIRECT;
         }
     }
 }

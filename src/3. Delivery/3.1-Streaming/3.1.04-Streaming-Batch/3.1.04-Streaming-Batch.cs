@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Stream;
-using System;
 
 namespace _3._1._04_Streaming_Batch
 {

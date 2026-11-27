@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using LSEG.Data.Content.Data;
+﻿using LSEG.Data.Content.Data;
 using LSEG.Data.Core;
 using Configuration;
-using System;
+using Common_Examples;
 
 namespace _2._8._01_FundamentalAndReference_Basics
 {

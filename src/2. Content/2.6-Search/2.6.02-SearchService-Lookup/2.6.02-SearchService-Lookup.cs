@@ -1,10 +1,8 @@
-﻿using Common_Examples;
-using Configuration;
+﻿using Configuration;
 using Newtonsoft.Json.Linq;
 using LSEG.Data.Content.SearchService;
 using LSEG.Data.Core;
-using System;
-using System.Collections.Generic;
+using Common_Examples;
 
 namespace _2._6._02_Search_Lookup
 {
@@ -21,8 +19,8 @@ namespace _2._6._02_Search_Lookup
         {
             try
             {
-                // Note: The service is only available on the desktop.
-                using ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.DESKTOP);
+                // Note: The service is only available on the desktop - choose either Workspace HERE (default) or Workspace Classic
+                using ISession session = Sessions.GetSession(PromptForDesktopSession());
 
                 if (session.Open() == Session.State.Opened)
                 {
@@ -49,6 +47,17 @@ namespace _2._6._02_Search_Lookup
                 if (e.InnerException is not null) Console.WriteLine(e.InnerException);
                 Console.WriteLine("***************");
             }
+        }
+
+        private static Sessions.SessionTypeEnum PromptForDesktopSession()
+        {
+            Console.WriteLine("Select the Desktop session type:");
+            Console.WriteLine("  1. LSEG Workspace HERE (default)");
+            Console.WriteLine("  2. LSEG Workspace Classic");
+            Console.Write("Choice [1]: ");
+
+            return Console.ReadLine()?.Trim() == "2" ? Sessions.SessionTypeEnum.DESKTOP
+                                                     : Sessions.SessionTypeEnum.DESKTOPDIRECT;
         }
 
         private static void DisplayMatches(string label, ILookupResponse response)

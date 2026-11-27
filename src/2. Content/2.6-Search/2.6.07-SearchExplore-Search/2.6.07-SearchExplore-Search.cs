@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using LSEG.Data.Content.SearchService;
+﻿using LSEG.Data.Content.SearchService;
 using LSEG.Data.Core;
 using Configuration;
-using System;
+using Common_Examples;
 
 namespace _2._6._07_SearchExplore_Search
 {

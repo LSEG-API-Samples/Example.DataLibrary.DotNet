@@ -1,7 +1,7 @@
-﻿using Common_Examples;
-using Configuration;
+﻿using Configuration;
 using LSEG.Data.Content.Data;
 using LSEG.Data.Core;
+using Common_Examples;
 
 // **********************************************************************************************************************
 // 2.8.03-FundamentalAndReference-TableCalc

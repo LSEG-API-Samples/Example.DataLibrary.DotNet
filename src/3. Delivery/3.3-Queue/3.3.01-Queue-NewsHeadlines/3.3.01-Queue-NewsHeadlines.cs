@@ -2,12 +2,7 @@
 using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Queue;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace _3._3._01_Queue_NewsHeadlines
 {
@@ -34,7 +29,7 @@ namespace _3._3._01_Queue_NewsHeadlines
             try
             {
                 // Create the platform session.
-                ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv1);
+                ISession session = Sessions.GetSession(Sessions.SessionTypeEnum.RDPv2);
 
                 // Open the session
                 session.Open();

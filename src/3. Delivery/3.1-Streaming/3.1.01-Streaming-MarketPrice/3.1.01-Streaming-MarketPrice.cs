@@ -1,8 +1,7 @@
 ﻿using LSEG.Data.Core;
 using LSEG.Data.Delivery.Stream;
-using System;
 
-namespace _3._1._01_MarketPrice
+namespace _3._1._01_Streaming_MarketPrice
 {
     // **********************************************************************************************************************
     // 3.1.01-Streaming-MarketPrice

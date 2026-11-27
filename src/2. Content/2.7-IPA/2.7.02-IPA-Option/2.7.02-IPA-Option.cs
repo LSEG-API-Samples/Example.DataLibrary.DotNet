@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Content.IPA;
 using LSEG.Data.Core;
-using System;
+using Common_Examples;
 using Configuration;
 
 namespace _2._7._02_IPA_Option
@@ -36,7 +35,7 @@ namespace _2._7._02_IPA_Option
                         ["instrumentType"] = "Option",
                         ["instrumentDefinition"] = new JObject()
                         {
-                            ["InstrumentCode"] = "AAPLF182624000.U", //"AAPLM192420500.U",
+                            ["InstrumentCode"] = "AAPLA192935000.U", // Expires Jan 2029
                             ["underlyingType"] = "Eti"
                         }
                     })

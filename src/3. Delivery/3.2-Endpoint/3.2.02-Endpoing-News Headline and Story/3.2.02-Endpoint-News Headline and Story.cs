@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using LSEG.Data.Core;
 using LSEG.Data.Delivery.Request;
-using System;
 
 namespace _3._2._02_Endpoing_News_Headline_and_Story
 {

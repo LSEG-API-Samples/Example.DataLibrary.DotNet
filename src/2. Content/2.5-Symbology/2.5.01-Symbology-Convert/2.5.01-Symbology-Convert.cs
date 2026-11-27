@@ -1,8 +1,7 @@
-﻿using Common_Examples;
-using LSEG.Data.Content.Symbology;
+﻿using LSEG.Data.Content.Symbology;
 using LSEG.Data.Core;
-using System;
 using Configuration;
+using Common_Examples;
 
 namespace _2._5._01_Symbology_Convert
 {
