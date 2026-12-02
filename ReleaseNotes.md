@@ -1,7 +1,7 @@
 ﻿## LSEG.Data and LSEG.Data.Content Release Notes
 
 ## 2.2.3 (May 20, 2026)
-- Added **chunking support** for Intraday Summaries for API requests and real-time streaming
+- Added **chunking support** for Intraday Summaries for API requests and real-time streaming.
   - `UseChunking(true).GetData()` keeps the API behavior the same (single aggregated result) but retrieves data in chunks internally.
   - `GetData(Action<IDataSetResponse, IChunkDetails, ISummariesDefinitionParams, ISession> cb, ...)` enables **paged delivery**: 
 	the callback is invoked per chunk as data arrives (with chunk details/context), allowing incremental processing.
